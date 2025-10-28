@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "../context/AuthContext";
@@ -18,6 +17,7 @@ import Profile from "./pages/Profile";
 import Favorites from "./pages/Favorites";
 import Categories from "./pages/Categories";
 import AllRecipes from "./pages/AllRecipes";
+import Compare from "./pages/Compare";
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -69,11 +69,12 @@ const NotFound = () => (
     <div className="text-center">
       <div className="text-9xl font-bold text-orange-500 mb-4">404</div>
       <h1 className="text-4xl font-bold text-gray-800 mb-4">Page Not Found</h1>
-      <p className="text-gray-600 mb-8">The page you're looking for doesn't exist.</p>
+      <p className="text-gray-600 mb-8">
+        The page you're looking for doesn't exist.
+      </p>
       <a
         href="/"
-        className="inline-block bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all"
-      >
+        className="inline-block bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all">
         Back to Home
       </a>
     </div>
@@ -91,7 +92,7 @@ function AppContent() {
           <Route path="/allrecipe" element={<AllRecipes />} />
           <Route path="/recipe/:id" element={<RecipeDetail />} />
           <Route path="/categories" element={<Categories />} />
-          
+
           {/* Auth Routes (redirect if already logged in) */}
           <Route
             path="/login"
@@ -142,6 +143,15 @@ function AppContent() {
             element={
               <ProtectedRoute>
                 <Favorites />
+              </ProtectedRoute>
+            }
+          />
+          
+          <Route
+            path="/compare"
+            element={
+              <ProtectedRoute>
+                <Compare />
               </ProtectedRoute>
             }
           />
